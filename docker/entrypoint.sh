@@ -4,7 +4,7 @@
 set -euo pipefail
 
 # Install dependencies
-composer install --no-interaction --no-progress --optimize-autoloader --prefer-dist
+composer install -vvv --prefer-dist --no-interaction --optimize-autoloader --ignore-platform-reqs
 
 # Create storage symlink if it doesn't exist
 if [ ! -L "/var/www/html/public/storage" ]; then
@@ -17,10 +17,11 @@ if ! grep -q "^APP_KEY=base64:" ${APP_ENV_FILE} 2>/dev/null; then
   php artisan key:generate --force
 fi
 
+# Run migrations
+php artisan migrate
+
 # Clear caches
 php artisan optimize:clear
 
-# Run migrations
-php artisan migrate
 
 exec php-fpm

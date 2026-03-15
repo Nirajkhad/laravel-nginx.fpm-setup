@@ -14,7 +14,7 @@ RUN apt-get update && apt-get install -y \
     git \
     curl \
     unzip \
-    zip \
+    zip \       
     libzip-dev \
     libpng-dev \
     libjpeg-dev \
